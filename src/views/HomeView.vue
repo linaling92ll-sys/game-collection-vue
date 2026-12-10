@@ -88,6 +88,7 @@ import heroBanner from '../assets/hero-banner.jpg';
   border-radius: 8px;
   text-decoration: none;
   font-weight: bold;
+  font-size:18px;
   transition: background-color 0.3s ease;
 }
 
