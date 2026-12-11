@@ -1,5 +1,6 @@
 <script setup>
 import GameCard from '../components/GameCard.vue'
+import GameForm from '../components/GameForm.vue'
 import { ref, onMounted} from 'vue'
 
 const games = ref([])
@@ -77,6 +78,8 @@ onMounted(() => {
 <template>
     <section class="games-page">
         <h1>Min spelsamling</h1>
+
+        <GameForm />
 
         <div class="games-grid">
            <GameCard
