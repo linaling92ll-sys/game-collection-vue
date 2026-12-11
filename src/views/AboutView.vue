@@ -34,8 +34,8 @@
 <style scoped>
 .about-page {
     background-color: #F5F0FA;
-    min-height: 100vh;
-    padding: 50px 30px;
+    min-height: auto;
+    padding: 50px 30px 0;
 }
 
 .about-page h1 {
