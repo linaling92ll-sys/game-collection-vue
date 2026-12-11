@@ -2,6 +2,14 @@
 Min Spel Samling är en webbplats för dig som älskar spel och vill samla favoritspelen på ett och samma ställe.
 Webbplatsen är byggd med Vue 3 som en Single Page Application (SPA).
 
+## Publicerad webbplats
+Webbplatsen är publicerad på Netlify och kan besökas här:
+[Spel Samling](https://spelsamling.netlify.app/)
+
+Backend-API:et är publicerat på Render:
+[API](https://game-collection-api-qwdp.onrender.com/)
+Skriv /games för att få fram spelen i databasen
+
 ## Funktioner
 - Startsida med banner och information om webbplatsen
 - Spelsamling där alla sparade spel visas
@@ -39,12 +47,23 @@ För att köra projektet behöver du:
 npm install
 ```
 
-Starta webbplatsen
+### Starta webbplatsen
 
 Starta utvecklingsservern med:
 ```bash
 npm run dev
 ```
+Webbplatsen körs normalt på:
+
+http://localhost:5173/
+
+### Backend
+
+Webbplatsen kommunicerar med Game Collection API, som körs separat från Vue-projektet.
+
+Vid lokal utveckling används:
+
+http://localhost:3000/
 
 
 
