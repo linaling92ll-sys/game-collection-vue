@@ -4,6 +4,12 @@ import { ref, onMounted} from 'vue'
 
 const games = ref([])
 
+// Sparar ID på spelet som användaren vill ta bort
+const gameToDelete = ref(null)
+
+// Visar ett bekräftelsemeddelande efter borttagning
+const successMessage = ref('')
+
 // Hämtar spel
 const fetchGames = async () => {
     try {
@@ -17,6 +23,48 @@ const fetchGames = async () => {
 
     } catch (error) {
         console.error('Fel vid hämtning av spel:', error)
+    }
+}
+
+// Öppnar bekräftelserutan för valt spel
+const confirmDelete = (id) => {
+    gameToDelete.value = id
+}
+
+// Stänger bekräftelserutan utan att ta bort spelet
+const cancelDelete = () => {
+    gameToDelete.value = null
+}
+
+// Tar bort spelet efter att användaren bekräftat
+const deleteGame = async () => {
+    const id = gameToDelete.value
+
+    try {
+        const response = await fetch(`http://localhost:3000/games/${id}`, {
+            method: 'DELETE'
+        })
+
+        if (!response.ok) {
+            throw new Error('Kunde inte ta bort spelet')
+        }
+
+        // Stänger bekräftelserutan
+        gameToDelete.value = null
+
+        // Hämtar den uppdaterade spelsamlingen
+        await fetchGames()
+        
+        // Visar ett meddelande
+        successMessage.value = 'Spelet har tagits bort!'
+
+        // Döljer meddelandet efter 3 sekunder
+        setTimeout(() => {
+            successMessage.value = ''
+        }, 3000)
+
+    } catch (error) {
+        console.error('Fel vid borttagning av spel:', error)
     }
 }
 // Hämtar spelen när sidan laddas
@@ -35,7 +83,104 @@ onMounted(() => {
            v-for="game in games"
            :key="game._id"
            :game="game"
+           @delete-game="confirmDelete"
            />
         </div>
+        <div v-if="gameToDelete" class="confirmation-overlay">
+    <div class="confirmation-box">
+        <h2>Ta bort spel?</h2>
+        <p>Är du säker på att du vill ta bort detta spel?</p>
+
+        <button @click="deleteGame">Ja, ta bort</button>
+        <button @click="cancelDelete">Avbryt</button>
+    </div>
+</div>
+
+<p v-if="successMessage" class="success-message">
+    {{ successMessage }}
+</p>
     </section>
 </template>
+
+<style scoped>
+.games-page {
+    background-color: #F5F0FA;
+    min-height: 100vh;
+    padding: 50px 30px;
+}
+
+.games-page h1 {
+    color: #321E48;
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.confirmation-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.confirmation-box {
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.confirmation-box h2 {
+    color: #321E48;
+    margin-bottom: 15px;
+}
+
+.confirmation-box p {
+    color: #292333;
+    margin-bottom: 25px;
+}
+
+.confirmation-box button {
+    background-color: #321E48;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.confirmation-box button:hover {
+    background-color: #A78BFA;
+}
+
+.success-message {
+   position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #e2f5e9;
+    color: #246b3c;
+    padding: 25px 40px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+}
+</style>

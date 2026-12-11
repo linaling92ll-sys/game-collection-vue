@@ -31,17 +31,26 @@ defineEmits(['delete-game'])
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     color: #292333;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(50, 30, 72, 0.18);
 }
 
 .game-card h3 {
     color: #321E48;
     font-size: 22px;
     margin-bottom: 15px;
+    border-bottom: 2px solid #E5D9F2;
+    padding-bottom: 12px;
 }
 
 .game-card p {
     margin-bottom: 10px;
     font-size: 16px;
+    line-height: 1.5;
 }
 
 .game-card button {
@@ -52,6 +61,8 @@ defineEmits(['delete-game'])
     border-radius: 6px;
     cursor: pointer;
     margin-top: 10px;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
 }
 
 .game-card button:hover {
