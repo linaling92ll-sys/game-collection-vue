@@ -27,6 +27,34 @@ const fetchGames = async () => {
     }
 }
 
+// Lägger till ett nytt spel i databasen
+const addGame = async (newGame) => {
+    try {
+        const response = await fetch('http://localhost:3000/games', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(newGame)
+        })
+
+        if (!response.ok) {
+            throw new Error('Kunde inte lägga till spelet')
+        }
+
+        // Hämtar den uppdaterade spelsamlingen
+        await fetchGames()
+
+        successMessage.value = 'Spelet har lagts till!'
+        setTimeout(() => {
+            successMessage.value = ''
+        }, 2000)
+
+    } catch (error) {
+        console.error('Fel vid tillägg av spel:', error)
+    }
+}
+
 // Öppnar bekräftelserutan för valt spel
 const confirmDelete = (id) => {
     gameToDelete.value = id
@@ -79,7 +107,7 @@ onMounted(() => {
     <section class="games-page">
         <h1>Min spelsamling</h1>
 
-        <GameForm />
+        <GameForm @add-game="addGame" />
 
         <div class="games-grid">
            <GameCard

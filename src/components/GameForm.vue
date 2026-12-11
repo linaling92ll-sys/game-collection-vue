@@ -6,20 +6,53 @@ const title = ref('')
 const genre = ref('')
 const rating = ref(1)
 const completed = ref(false)
+
+// Skapar en händelse som skickar det nya spelet till GamesView
+const emit = defineEmits(['add-game'])
+
+// Skickar informationen om det nya spelet
+const submitForm = () => {
+    emit('add-game', {
+        title: title.value,
+        genre: genre.value,
+        rating: rating.value,
+        completed: completed.value
+    })
+    resetForm()
+}
+
+// Tömmer formuläret efter att ett spel har lagts till
+const resetForm = () => {
+    title.value = ''
+    genre.value = ''
+    rating.value = 1
+    completed.value = false
+}
 </script>
 
 <template>
     <section class="game-form">
         <h1>Lägg till ett nytt spel</h1>
 
-        <form>
+        <form @submit.prevent="submitForm">
             <div class="form-group">
                 <label for="title">Speltitel</label>
                 <input type="text" id="title" v-model="title" placeholder="Ange spelets titel" required>
             </div>
             <div class="form-group">
                 <label for="genre">Genre</label>
-                <input type="text" id="genre" v-model="genre" placeholder="Ange spelets genre" required>
+                <select id="genre" v-model="genre" required>
+                    <option value="" disabled>Välj genre</option>
+                    <option value="Action">Action</option>
+                    <option value="Äventyr">Äventyr</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Strategi">Strategi</option>
+                    <option value="Sport">Sport</option>
+                    <option value="Skräck">Skräck</option>
+                    <option value="Simulator">Simulator</option>
+                    <option value="Övrigt">Övrigt</option>
+                </select>
             </div>
             <div class="form-group">
                 <label for="rating">Betyg (1–10)</label>
@@ -69,16 +102,20 @@ const completed = ref(false)
 }
 
 .form-group input[type="text"],
-.form-group input[type="number"] {
+.form-group input[type="number"],
+.form-group select {
     padding: 12px;
     border: 1px solid #D6C9E2;
     border-radius: 6px;
     font-size: 15px;
     outline: none;
     transition: border-color 0.2s ease;
+    background-color: white;
+    color: #292333;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
     border-color: #A78BFA;
     box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.15);
 }
