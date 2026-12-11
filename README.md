@@ -1,38 +1,50 @@
-# game-collection-vue
+# Min Spel Samling
+Min Spel Samling är en webbplats för dig som älskar spel och vill samla favoritspelen på ett och samma ställe.
+Webbplatsen är byggd med Vue 3 som en Single Page Application (SPA).
 
-This template should help get you started developing with Vue 3 in Vite.
+## Funktioner
+- Startsida med banner och information om webbplatsen
+- Spelsamling där alla sparade spel visas
+- Möjlighet att lägga till nya spel
+- Möjlighet att ange titel, genre, betyg och som spelet är avklarat eller inte
+- Möjlighet att ta bort spel med en bekräftelse ruta
+- Felmeddelande och bekräfteler vid olika händelser
+- Om-sida med information och reflektion om Vue
 
-## Recommended IDE Setup
+## Tekniker
+Projektet är utvecklat med följande tekniker:
+- Vue 3- JavaScript-ramverk för att bygga användargränssnitt
+- Vite- Utvecklingsmiljö och byggverktyg
+- Vue Router- Hantering av navigering mellan webbplatsens olika sidor
+- JavaScript- Funktionalitet och logik
+- HTML- Webbplatsens struktur
+- CSS- Styling och responbsiv design
+- Fetch API- Kommunikation med backend-API:et
+- REST API- Hämtning, tillägg och borttagning av spel
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Installation och uppstart
+### Förutsättningar
+För att köra projektet behöver du:
+- Node.js
+- npm
+- Game Collection API
 
-## Recommended Browser Setup
+### Installera projektet
+1. Klona repositoryt från GitHub.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+2. Öppna projektmappen i terminalen.
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+3. Installera beroenden:
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Starta webbplatsen
 
-```sh
+Starta utvecklingsservern med:
+```bash
 npm run dev
 ```
 
-### Compile and Minify for Production
 
-```sh
-npm run build
-```
+

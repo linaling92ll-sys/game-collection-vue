@@ -11,6 +11,9 @@ const gameToDelete = ref(null)
 // Visar ett bekräftelsemeddelande efter borttagning
 const successMessage = ref('')
 
+// Visar ett felmeddelande om något går fel
+const errorMessage = ref('')
+
 // Hämtar spel
 const fetchGames = async () => {
     try {
@@ -21,9 +24,11 @@ const fetchGames = async () => {
         }
         // Omvandlar svaret till JavaScript och fyller vår lista
         games.value = await response.json()
+        errorMessage.value = ''
 
     } catch (error) {
         console.error('Fel vid hämtning av spel:', error)
+        errorMessage.value = 'Det gick inte att hämta spelen. Försök igen senare.'
     }
 }
 
@@ -44,6 +49,7 @@ const addGame = async (newGame) => {
 
         // Hämtar den uppdaterade spelsamlingen
         await fetchGames()
+        errorMessage.value = ''
 
         successMessage.value = 'Spelet har lagts till!'
         setTimeout(() => {
@@ -52,6 +58,7 @@ const addGame = async (newGame) => {
 
     } catch (error) {
         console.error('Fel vid tillägg av spel:', error)
+        errorMessage.value = 'Det gick inte att lägga till spelet. Kontrollera uppgifterna och försök igen.'
     }
 }
 
@@ -83,6 +90,7 @@ const deleteGame = async () => {
 
         // Hämtar den uppdaterade spelsamlingen
         await fetchGames()
+        errorMessage.value = ''
         
         // Visar ett meddelande
         successMessage.value = 'Spelet har tagits bort!'
@@ -94,6 +102,7 @@ const deleteGame = async () => {
 
     } catch (error) {
         console.error('Fel vid borttagning av spel:', error)
+        errorMessage.value = 'Det gick inte att ta bort spelet. Försök igen.'
     }
 }
 // Hämtar spelen när sidan laddas
@@ -129,6 +138,9 @@ onMounted(() => {
 
 <p v-if="successMessage" class="success-message">
     {{ successMessage }}
+</p>
+<p v-if="errorMessage" class="error-message">
+    {{ errorMessage }}
 </p>
     </section>
 </template>
@@ -206,6 +218,22 @@ onMounted(() => {
     transform: translate(-50%, -50%);
     background-color: #e2f5e9;
     color: #246b3c;
+    padding: 25px 40px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+}
+
+.error-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fde8e8;
+    color: #a12626;
     padding: 25px 40px;
     border-radius: 12px;
     text-align: center;
