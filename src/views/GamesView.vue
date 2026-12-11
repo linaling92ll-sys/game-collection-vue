@@ -2,6 +2,7 @@
 import GameCard from '../components/GameCard.vue'
 import GameForm from '../components/GameForm.vue'
 import { ref, onMounted} from 'vue'
+const API_URL = 'https://game-collection-api-qwdp.onrender.com'
 
 const games = ref([])
 
@@ -17,7 +18,7 @@ const errorMessage = ref('')
 // Hämtar spel
 const fetchGames = async () => {
     try {
-        const response = await fetch('http://localhost:3000/games')
+        const response = await fetch(`${API_URL}/games`)
         // Om anropet inte lyckas
         if (!response.ok) {
             throw new Error('Kunde inte hämta spelen')
@@ -35,7 +36,7 @@ const fetchGames = async () => {
 // Lägger till ett nytt spel i databasen
 const addGame = async (newGame) => {
     try {
-        const response = await fetch('http://localhost:3000/games', {
+        const response = await fetch(`${API_URL}/games`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -77,7 +78,7 @@ const deleteGame = async () => {
     const id = gameToDelete.value
 
     try {
-        const response = await fetch(`http://localhost:3000/games/${id}`, {
+        const response = await fetch(`${API_URL}/games/${id}`, {
             method: 'DELETE'
         })
 
